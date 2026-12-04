@@ -18,7 +18,10 @@ const translated = words.map(function (word) {
     if ("aeiou".includes(word[0])) {
         return word + "way";
     }
-    return word + "ay";
+    if (!"aeiou".includes(word[1])) {
+        return word.slice(2) + word.slice(0, 2) + "ay";
+    }
+    return word.slice(1) + word[0] + "ay";
 });
 console.log(translated);
 
