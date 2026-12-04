@@ -11,6 +11,18 @@ if (phrase === undefined) {
     process.exit();
 }
 
+//split cuts the phrase at every space and gives me an array of words.
+const words = phrase.split(" ");
+
+const translated = words.map(function (word) {
+    if ("aeiou".includes(word[0])) {
+        return word + "way";
+    }
+    return word + "ay";
+});
+console.log(translated);
+
+
 // FR006 — English to Pig Latin translator.
 // Read a phrase from process.argv and translate it word by word:
 //   - starts with a consonant then a vowel: move the first letter to the end, add "ay"
